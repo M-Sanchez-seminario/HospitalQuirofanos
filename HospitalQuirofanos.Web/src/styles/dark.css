@@ -1,0 +1,97 @@
+:root[data-tema='oscuro'] {
+    --color-background: #101a17;
+    --color-surface: #192722;
+    --color-surface-soft: #1e2e28;
+    --page-background: radial-gradient(circle at 92% 0%, rgb(29 152 70 / 8%), transparent 35%), linear-gradient(180deg, #14211b, #101a17);
+    --color-text: #dce8e1;
+    --color-text-strong: #f1f7f3;
+    --color-text-muted: #adbbb3;
+    --color-text-subtle: #b0cebd;
+    --color-text-brand: #79d8a3;
+    --color-text-brand-strong: #b1e9c8;
+    --color-text-red: #ffa7b1;
+    --color-text-red-strong: #ffc0c5;
+    --color-border: #34473d;
+    --color-border-strong: #4d6758;
+    --color-brand-50: #20362b;
+    --color-brand-100: #294536;
+    --color-brand-wash: #1c3026;
+    --color-gold-dark: #f2cd88;
+    --color-gold-soft: #3a3020;
+    --color-gold-border: #685534;
+    --color-institutional-red-soft: #39242a;
+    --color-danger: #ff9ba4;
+    --color-danger-dark: #ffc0c5;
+    --color-danger-soft: #39242a;
+    --color-danger-border: #6a3e47;
+    --status-programada: #8ecaff;
+    --status-programada-soft: #20364a;
+    --status-preparacion: #f0ca68;
+    --status-preparacion-soft: #3b3320;
+    --status-en-cirugia: #ff9b9b;
+    --status-en-cirugia-soft: #43292b;
+    --status-finalizada: #82d9a5;
+    --status-finalizada-soft: #203b2c;
+    --status-reprogramada: #ffbb84;
+    --status-reprogramada-soft: #422e22;
+    --status-cancelada: #bbc6cf;
+    --status-cancelada-soft: #30383e;
+    --pizarra-background-light: #263f32;
+    --pizarra-background-middle: #203629;
+    --pizarra-background-dark: #192c21;
+    --shadow-soft: 0 8px 24px rgb(0 0 0 / 16%);
+    --shadow-card: 0 12px 34px rgb(0 0 0 / 22%);
+    --shadow-elevated: 0 24px 65px rgb(0 0 0 / 45%);
+}
+
+:root[data-tema='oscuro'] :is(input, select, textarea) {
+    color: var(--color-text);
+    background-color: var(--color-surface-soft);
+    border-color: var(--color-border-strong);
+}
+:root[data-tema='oscuro'] :is(input, textarea)::placeholder { color: var(--color-text-muted); }
+:root[data-tema='oscuro'] input[type='checkbox'] { accent-color: #1d9846; }
+:root[data-tema='oscuro'] .pagina-pizarra .estado-cirugia,
+:root[data-tema='oscuro'] .pagina-reportes .estado,
+:root[data-tema='oscuro'] .pagina-estadisticas .estado { color: #14211b; }
+:root[data-tema='oscuro'] .pagina-pizarra {
+    background: linear-gradient(140deg, var(--color-background), var(--pizarra-background-dark));
+}
+:root[data-tema='oscuro'] .pagina-pizarra .estado-general {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+}
+:root[data-tema='oscuro'] .pagina-pizarra .resumen strong { color: var(--color-text-strong); }
+:root[data-tema='oscuro'] .cuadricula-dias .seleccionado {
+    border-color: var(--color-text-red);
+    background: var(--color-institutional-red-soft);
+}
+:root[data-tema='oscuro'] .cuadricula-dias button:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 1px;
+}
+
+:root[data-tema='oscuro'] .acceso {
+    --acceso-tinta: var(--color-text-strong);
+    --acceso-borde: var(--color-border-strong);
+}
+:root[data-tema='oscuro'] .formulario-acceso {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-elevated);
+}
+:root[data-tema='oscuro'] .formulario-acceso input:not([type='checkbox']) {
+    background: var(--color-surface-soft);
+    color: var(--color-text-strong);
+}
+:root[data-tema='oscuro'] .formulario-acceso input:not([type='checkbox']):focus {
+    background: var(--color-surface);
+    box-shadow: 0 0 0 3px rgb(121 216 163 / 15%);
+}
+:root[data-tema='oscuro'] .sello-acceso { background: var(--color-brand-50); color: var(--color-text-brand); border-color: var(--color-border); }
+:root[data-tema='oscuro'] .formulario-acceso :is(.recordar, .ayuda-acceso, .ayuda-acceso span, .icono-entrada, .entrada-password button) { color: var(--color-text-muted); }
+:root[data-tema='oscuro'] .ayuda-acceso { border-color: var(--color-border); }
+:root[data-tema='oscuro'] .entrada-password button:hover { background: var(--color-brand-50); }
+.acciones-registro { display: flex; align-items: center; gap: 10px; }
+@media (max-width: 420px) { .acciones-registro { gap: 6px; }.acciones-registro .tema-texto { display: none; } }

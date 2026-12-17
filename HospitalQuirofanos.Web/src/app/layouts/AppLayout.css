@@ -1,0 +1,360 @@
+.estructura {
+        min-height: 100vh;
+        background: var(--color-background);
+    }
+
+    .menu-lateral {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 100;
+        display: flex;
+        width: 76px;
+        flex-direction: column;
+        overflow: hidden;
+        border-right: 1px solid rgb(255 255 255 / 8%);
+        color: var(--color-on-brand);
+        background: linear-gradient(180deg, var(--color-brand-deep) 0%, var(--color-brand-dark) 100%);
+        box-shadow: 5px 0 20px rgb(0 45 25 / 0%);
+        transition: width 260ms ease, box-shadow 260ms ease;
+    }
+
+        .menu-lateral:hover {
+            width: 264px;
+            box-shadow: 10px 0 32px rgb(0 45 25 / 30%);
+        }
+
+    .marca {
+        display: flex;
+        min-height: 82px;
+        align-items: center;
+        gap: 13px;
+        padding: 0 16px;
+    }
+
+    .marca-icono {
+        display: grid;
+        min-width: 44px;
+        height: 44px;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    .logo-hospital {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 5px 10px rgb(0 0 0 / 20%));
+    }
+
+    .marca-texto,
+    .nombre-opcion,
+    .datos-usuario {
+        visibility: hidden;
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: opacity 180ms ease 40ms, transform 180ms ease 40ms, visibility 180ms;
+    }
+
+    .menu-lateral:hover .marca-texto,
+    .menu-lateral:hover .nombre-opcion,
+    .menu-lateral:hover .datos-usuario {
+        visibility: visible;
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .marca-texto {
+        min-width: 170px;
+        white-space: nowrap;
+    }
+
+        .marca-texto strong,
+        .marca-texto span {
+            display: block;
+        }
+
+        .marca-texto strong {
+            color: var(--color-brand-light);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+
+        .marca-texto span {
+            margin-top: 2px;
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: .055em;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+    .separador {
+        height: 1px;
+        margin: 0 16px 12px;
+        background: rgb(255 255 255 / 9%);
+    }
+
+    .navegacion {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        padding: 5px 12px;
+    }
+
+    .opcion-menu {
+        position: relative;
+        display: flex;
+        width: 100%;
+        min-height: 46px;
+        align-items: center;
+        padding: 0 8px;
+        border-radius: 9px;
+        color: var(--color-brand-light);
+        background: transparent;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 180ms ease, background 180ms ease;
+    }
+
+        .opcion-menu:hover {
+            color: white;
+            background: rgb(255 255 255 / 8%);
+        }
+
+        .opcion-menu.router-link-active {
+            color: white;
+            background: linear-gradient( 90deg, rgb(29 152 70 / 24%), rgb(0 107 58 / 18%) );
+        }
+
+
+
+    .contenedor-icono {
+        display: grid;
+        min-width: 44px;
+        place-items: center;
+    }
+
+    .nombre-opcion {
+        overflow: hidden;
+        font-size: 12px;
+        font-weight: 650;
+        text-overflow: ellipsis;
+    }
+
+    .pie-menu {
+        padding: 8px 12px 17px;
+    }
+
+    .usuario {
+        display: flex;
+        height: 58px;
+        align-items: center;
+        gap: 10px;
+        padding: 8px;
+        border-top: 1px solid rgb(255 255 255 / 9%);
+    }
+
+    .avatar {
+        display: grid;
+        min-width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 11px;
+        color: var(--color-brand-dark);
+        background: var(--color-gold);
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .datos-usuario {
+        min-width: 165px;
+        white-space: nowrap;
+    }
+
+        .datos-usuario strong,
+        .datos-usuario span {
+            display: block;
+        }
+
+        .datos-usuario strong {
+            color: white;
+            font-size: 11px;
+        }
+
+        .datos-usuario span {
+            margin-top: 4px;
+            color: var(--color-brand-light);
+            font-size: 9px;
+        }
+
+    .contenido-principal {
+        min-width: 0;
+        min-height: 100vh;
+        margin-left: 76px;
+        background: var(--color-background);
+    }
+
+    @media (max-width: 700px) {
+        .menu-lateral {
+            width: 64px;
+        }
+
+            .menu-lateral:hover {
+                width: 248px;
+            }
+
+        .marca,
+        .navegacion,
+        .pie-menu {
+            padding-right: 10px;
+            padding-left: 10px;
+        }
+
+        .contenido-principal {
+            margin-left: 64px;
+        }
+    }
+    .navegacion { position: relative; }
+    .indicador-seccion {
+        position: absolute;
+        top: 14px;
+        left: 0;
+        width: 4px;
+        height: 28px;
+        border-radius: 0 4px 4px 0;
+        background: var(--color-gold);
+        box-shadow: 0 0 12px rgb(227 164 58 / 24%);
+        transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+        pointer-events: none;
+    }
+    .opcion-menu { flex-shrink: 0; }
+    .contenedor-icono { transition: transform 200ms ease; }
+    .opcion-menu:hover .contenedor-icono { transform: translateX(2px); }
+    .opcion-menu:active .contenedor-icono { transform: scale(.92); }
+    .opcion-menu:focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: -2px;
+    }
+    .menu-lateral:has(:focus-visible) {
+        width: 264px;
+        box-shadow: 10px 0 32px rgb(0 45 25 / 30%);
+    }
+    .menu-lateral:has(:focus-visible) .marca-texto,
+    .menu-lateral:has(:focus-visible) .nombre-opcion,
+    .menu-lateral:has(:focus-visible) .datos-usuario {
+        visibility: visible;
+        opacity: 1;
+        transform: translateX(0);
+    }
+    .pagina-seccion { min-width: 0; }
+    .pagina-enter-active { transition: opacity 240ms ease-out, transform 240ms cubic-bezier(.22, 1, .36, 1); }
+    .pagina-leave-active { transition: opacity 110ms ease-in; pointer-events: none; }
+    .pagina-enter-from { opacity: 0; transform: translateY(calc(var(--direccion-pagina) * 12px)); }
+    .pagina-leave-to { opacity: 0; }
+    .destello-navegacion {
+        position: fixed;
+        inset: 0 0 auto 76px;
+        height: 3px;
+        z-index: 90;
+        pointer-events: none;
+        opacity: 0;
+        transform-origin: left;
+        background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-deep) 70%, var(--color-gold));
+        animation: destello-seccion 480ms ease-out;
+    }
+    @keyframes destello-seccion {
+        0% { opacity: 0; transform: scaleX(.08); }
+        25% { opacity: .85; }
+        75% { opacity: .65; transform: scaleX(1); }
+        100% { opacity: 0; transform: scaleX(1); }
+    }
+    .anuncio-seccion {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    @media (max-width: 700px) {
+        .destello-navegacion { left: 64px; }
+        .menu-lateral:has(:focus-visible) { width: 248px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .pagina-enter-active, .pagina-leave-active,
+        .indicador-seccion, .contenedor-icono, .opcion-menu, .menu-lateral,
+        .marca-texto, .nombre-opcion, .datos-usuario { transition: none; }
+        .pagina-enter-from { transform: none; }
+        .destello-navegacion { animation: none; }
+    }
+
+.contenido-principal {
+    width: calc(100% - 76px);
+    box-sizing: border-box;
+    overflow-x: clip;
+}
+
+@media (max-width: 700px) {
+    .contenido-principal {
+        width: calc(100% - 64px);
+    }
+}
+
+.pie-menu { border-top: 1px solid rgb(255 255 255 / 12%); padding-top: 12px; }
+.acciones-cuenta { display: grid; gap: 6px; }
+.accion-cuenta {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: var(--color-on-brand);
+    background: rgb(255 255 255 / 5%);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease;
+}
+.accion-cuenta:hover { background: rgb(255 255 255 / 12%); border-color: rgb(255 255 255 / 16%); color: var(--color-white); }
+.accion-cuenta:focus-visible { outline: 2px solid var(--color-gold); outline-offset: -2px; }
+.icono-accion { display: grid; flex: 0 0 50px; height: 42px; place-items: center; }
+.texto-accion {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    padding-right: 12px;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    text-overflow: ellipsis;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 180ms ease 40ms, transform 180ms ease 40ms, visibility 180ms;
+}
+.menu-lateral:hover .texto-accion,
+.menu-lateral:has(:focus-visible) .texto-accion { visibility: visible; opacity: 1; transform: translateX(0); }
+.salir-sesion { background: rgb(255 255 255 / 10%); border-color: rgb(255 255 255 / 22%); color: var(--color-white); }
+.salir-sesion:hover { background: rgb(255 255 255 / 18%); border-color: rgb(255 255 255 / 35%); }
+.usuario { height: auto; min-height: 58px; margin-top: 12px; padding: 12px 5px 0; }
+.avatar { flex: 0 0 40px; }
+.error-sesion { color: var(--color-white); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+    .icono-accion { flex-basis: 42px; }
+    .usuario { padding-inline: 3px; }
+    .avatar { flex-basis: 36px; min-width: 36px; height: 36px; }
+}
+@media (max-height: 720px) { .menu-lateral { overflow-y: auto; }.navegacion { flex: 1 0 auto; }.pie-menu { flex-shrink: 0; } }
+@media (prefers-reduced-motion: reduce) { .accion-cuenta, .texto-accion { transition: none; } }

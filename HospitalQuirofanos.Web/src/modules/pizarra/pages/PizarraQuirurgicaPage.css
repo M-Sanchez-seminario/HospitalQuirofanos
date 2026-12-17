@@ -1,0 +1,800 @@
+.pagina-pizarra {
+        display: flex;
+        height: 100vh;
+        min-height: 100vh;
+        box-sizing: border-box;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 7px 9px;
+        color: var(--color-on-brand-soft);
+        background: radial-gradient( circle at 15% 0%, rgb(29 152 70 / 18%), transparent 30% ), linear-gradient( 145deg, var(--color-brand-darker) 0%, var(--color-brand-dark) 48%, var(--color-brand-deepest) 100% );
+    }
+
+        .pagina-pizarra:fullscreen {
+            width: 100vw;
+            height: 100vh;
+            overflow: auto;
+        }
+
+    .cabecera-pizarra {
+        display: flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 5px 9px;
+        border: 1px solid rgb(255 255 255 / 11%);
+        border-radius: 10px;
+        background: rgb(14 36 19 / 68%);
+        box-shadow: 0 8px 20px rgb(0 0 0 / 16%);
+    }
+
+    .identidad,
+    .cabecera-derecha,
+    .nombre-turno,
+    .estado-general,
+    .conexion,
+    .resumen,
+    .resumen span,
+    .sala-cirugia,
+    .duracion-cirugia,
+    .pie-pizarra,
+    .leyenda,
+    .leyenda span {
+        display: flex;
+        align-items: center;
+    }
+
+    .identidad {
+        gap: 10px;
+    }
+
+    .icono-principal {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        flex: none;
+        place-items: center;
+        border-radius: 9px;
+        color: white;
+        background: linear-gradient( 145deg, var(--color-brand-primary), var(--color-brand-deep) );
+        box-shadow: 0 5px 14px rgb(0 107 58 / 34%);
+    }
+
+    .sobrelinea {
+        color: var(--color-brand-primary);
+        font-size: 8px;
+        font-weight: 850;
+        letter-spacing: 1px;
+    }
+
+    h1 {
+        margin: 1px 0;
+        color: white;
+        font-size: 18px;
+    }
+
+    .identidad p {
+        display: none;
+        margin: 0;
+        color: var(--color-brand-light);
+        font-size: 9px;
+    }
+
+    .cabecera-derecha {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 7px;
+    }
+
+.fecha-hora {
+        text-align: right;
+        text-transform: capitalize;
+    }
+
+        .fecha-hora span,
+        .fecha-hora strong {
+            display: block;
+        }
+
+        .fecha-hora span {
+            color: var(--color-brand-light);
+            font-size: 9px;
+        }
+
+        .fecha-hora strong {
+            margin-top: 0;
+            color: white;
+            font-size: 19px;
+            letter-spacing: 1px;
+        }
+
+    .boton-pantalla,
+    .boton-actualizar {
+        display: flex;
+        min-height: 30px;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 8px;
+        border: 1px solid rgb(207 231 215 / 55%);
+        border-radius: 7px;
+        color: var(--color-on-brand);
+        background: rgb(29 152 70 / 16%);
+        font: inherit;
+        font-size: 9px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+        .boton-pantalla:hover,
+        .boton-actualizar:hover {
+            background: rgb(29 152 70 / 28%);
+        }
+
+        .boton-actualizar:disabled {
+            cursor: wait;
+            opacity: .7;
+        }
+
+    .girando {
+        animation: giro 1s linear infinite;
+    }
+
+    .estado-general {
+        min-height: 22px;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 4px 0;
+        padding: 2px 8px;
+        border: 1px solid rgb(255 255 255 / 9%);
+        border-radius: 7px;
+        color: var(--color-border-strong);
+        background: rgb(12 31 16 / 52%);
+        font-size: 8px;
+    }
+
+    .conexion {
+        gap: 6px;
+    }
+
+        .conexion i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--pizarra-live);
+            box-shadow: 0 0 8px var(--pizarra-live);
+            animation: pulso 1.8s infinite;
+        }
+
+        .conexion.error i {
+            background: var(--pizarra-error);
+            box-shadow: 0 0 8px var(--pizarra-error);
+        }
+
+    .mensaje-error,
+    .ultima-actualizacion {
+        margin: -3px 0 7px;
+        font-size: 8px;
+        text-align: right;
+    }
+
+    .mensaje-error {
+        color: var(--pizarra-error-light);
+    }
+
+    .ultima-actualizacion {
+        display: none;
+        color: var(--color-brand-light);
+    }
+
+    .resumen {
+        gap: 13px;
+    }
+
+        .resumen span {
+            gap: 4px;
+        }
+
+        .resumen strong {
+            color: white;
+            font-size: 11px;
+        }
+
+    .contenedor-programacion {
+        display: grid;
+        min-height: 0;
+        flex: 1;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        transition: grid-template-rows .48s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .panel-programacion {
+        display: flex;
+        width: 100%;
+        min-height: 0;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: 10px;
+        background: var(--color-surface);
+        box-shadow: 0 8px 20px rgb(0 0 0 / 14%);
+    }
+
+    .cabecera-bloque {
+        display: flex;
+        min-height: 34px;
+        flex: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 5px 12px;
+        border-bottom: 1px solid var(--color-border);
+        color: var(--color-text-brand-strong);
+        background: var(--color-surface);
+    }
+
+    .cabecera-bloque strong {
+        font-size: 16px;
+        letter-spacing: .2px;
+    }
+
+    .cabecera-bloque span {
+        color: var(--color-text-muted);
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .cabecera-turno {
+        display: flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 11px;
+        color: var(--color-on-brand-soft);
+    }
+
+    .panel-turno.manana .cabecera-turno {
+        background: linear-gradient( 100deg, var(--color-brand-dark), var(--color-brand-deep) );
+    }
+
+    .panel-turno.tarde .cabecera-turno {
+        background: linear-gradient( 100deg, var(--color-brand-deep), var(--color-brand-primary) );
+    }
+
+    .nombre-turno {
+        gap: 8px;
+    }
+
+    .icono-turno {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 8px;
+        background: rgb(255 255 255 / 14%);
+    }
+
+    .nombre-turno span {
+        color: rgb(255 255 255 / 72%);
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1px;
+    }
+
+    .nombre-turno h2 {
+        margin: 2px 0 0;
+        color: white;
+        font-size: 16px;
+    }
+
+    .horario-turno {
+        text-align: right;
+    }
+
+        .horario-turno strong,
+        .horario-turno span {
+            display: block;
+        }
+
+        .horario-turno strong {
+            color: white;
+            font-size: 11px;
+        }
+
+        .horario-turno span {
+            margin-top: 1px;
+            color: rgb(255 255 255 / 70%);
+            font-size: 8px;
+        }
+
+    .tabla-turno {
+        display: flex;
+        min-height: 0;
+        flex: 1;
+        flex-direction: column;
+        color: var(--color-text);
+    }
+
+    .fila-encabezado,
+    .fila-cirugia {
+        display: grid;
+        grid-template-columns:
+            minmax(44px, .5fr) minmax(72px, .68fr) minmax(0, 1.22fr) 100px minmax(0, 1.35fr)
+            minmax(0, 1.42fr) minmax(0, 1.08fr) minmax(0, 1.08fr) minmax(104px, .78fr);
+    }
+
+    .fila-encabezado {
+        flex: none;
+        align-items: center;
+        border-bottom: 1px solid var(--color-border);
+        color: var(--color-text-muted);
+        background: var(--color-brand-100);
+        font-size: 10px;
+        font-weight: 900;
+        letter-spacing: .25px;
+        text-transform: uppercase;
+    }
+
+    .fila-encabezado span {
+        min-width: 0;
+        padding: 6px 7px;
+        border-right: 1px solid var(--color-border);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        text-align: center;
+    }
+
+    .fila-encabezado span:last-child {
+        border-right: 0;
+        text-align: center;
+    }
+
+    .cuerpo-tabla {
+        min-height: 0;
+        flex: 1;
+        overflow-y: auto;
+        background: var(--color-brand-50);
+        overscroll-behavior: contain;
+        scrollbar-color: rgb(8 116 82 / 48%) transparent;
+        scrollbar-width: thin;
+    }
+
+    .cuerpo-tabla::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .cuerpo-tabla::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: rgb(8 116 82 / 45%);
+    }
+
+    .cuerpo-tabla::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .fila-cirugia {
+        position: relative;
+        min-height: 64px;
+        align-items: stretch;
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-surface);
+        box-shadow: inset 5px 0 var(--status-programada);
+    }
+
+    .fila-cirugia:nth-child(even) {
+        background: var(--color-brand-50);
+    }
+
+    .fila-cirugia.programada {
+        box-shadow: inset 5px 0 var(--status-programada);
+    }
+
+    .fila-cirugia.preparacion {
+        background: var(--status-preparacion-soft);
+        box-shadow: inset 5px 0 var(--status-preparacion);
+    }
+
+    .fila-cirugia.en-cirugia {
+        background: var(--status-en-cirugia-soft);
+        box-shadow: inset 5px 0 var(--status-en-cirugia);
+    }
+
+    .fila-cirugia.finalizada {
+        background: var(--status-finalizada-soft);
+        box-shadow: inset 5px 0 var(--status-finalizada);
+    }
+
+    .fila-cirugia.reprogramada {
+        background: var(--status-reprogramada-soft);
+        box-shadow: inset 5px 0 var(--status-reprogramada);
+    }
+
+    .fila-cirugia.cancelada {
+        background: var(--status-cancelada-soft);
+        box-shadow: inset 5px 0 var(--status-cancelada);
+        opacity: .78;
+    }
+
+    .celda {
+        display: flex;
+        min-width: 0;
+        box-sizing: border-box;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 6px;
+        border-right: 1px solid var(--color-border);
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        line-height: 1.28;
+        text-align: center;
+    }
+
+    .celda:last-child {
+        border-right: 0;
+    }
+
+    .celda strong,
+    .celda span,
+    .celda small {
+        min-width: 0;
+    }
+
+    .celda.sala strong {
+        color: var(--color-text-brand);
+        font-size: 18px;
+    }
+
+    .celda.horario,
+    .celda.personal {
+        flex-direction: column;
+    }
+
+    .celda.horario strong {
+        color: var(--color-text-brand-strong);
+        font-size: 22px;
+    }
+
+    .celda.paciente strong,
+    .celda.texto-largo strong,
+    .celda.personal strong {
+        color: var(--color-text-brand-strong);
+        font-size: 14px;
+    }
+
+    .celda.texto-largo,
+    .celda.instrumental {
+        flex-direction: column;
+    }
+
+    .dato-secundario {
+        margin-top: 3px;
+        color: var(--color-text-brand);
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .celda.edad strong {
+        color: var(--color-text-brand-strong);
+        font-size: 18px;
+    }
+
+    .celda.edad small {
+        display: block;
+        color: var(--color-text-muted);
+        font-size: 9px;
+        font-weight: 600;
+    }
+
+    .celda.personal span {
+        margin-top: 4px;
+        color: var(--color-text-muted);
+        font-size: 8px;
+    }
+
+    .celda.instrumental {
+        color: var(--color-text-muted);
+        font-size: 8px;
+        font-weight: 700;
+    }
+
+    .celda.instrumental span {
+        margin-top: 4px;
+        color: var(--color-text-muted);
+        font-size: 7px;
+        font-weight: 500;
+    }
+
+    .celda.estado {
+        padding: 5px;
+    }
+
+    .encabezado-lista,
+    .tarjeta-cirugia {
+        display: grid;
+        grid-template-columns: 73px minmax(175px, 1fr) 100px 93px 92px;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .encabezado-lista {
+        padding: 6px 10px;
+        color: var(--color-text-muted);
+        background: var(--color-brand-100);
+        font-size: 7px;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .lista-cirugias {
+        display: grid;
+        flex: 1;
+        grid-auto-rows: minmax(76px, 1fr);
+        gap: 6px;
+        padding: 7px;
+    }
+
+    .tarjeta-cirugia {
+        position: relative;
+        min-height: 76px;
+        padding: 7px 8px 7px 10px;
+        border: 1px solid var(--color-border);
+        border-left-width: 5px;
+        border-radius: 7px;
+        color: var(--color-text);
+        background: var(--color-surface);
+        box-shadow: 0 2px 7px rgb(31 58 36 / 8%);
+    }
+
+        .tarjeta-cirugia.programada {
+            border-left-color: var(--status-programada);
+            background: var(--status-programada-soft);
+        }
+
+        .tarjeta-cirugia.preparacion {
+            border-left-color: var(--status-preparacion);
+            background: var(--status-preparacion-soft);
+        }
+
+        .tarjeta-cirugia.en-cirugia {
+            border-left-color: var(--status-en-cirugia);
+            background: var(--status-en-cirugia-soft);
+        }
+
+        .tarjeta-cirugia.finalizada {
+            border-left-color: var(--status-finalizada);
+            background: var(--status-finalizada-soft);
+        }
+
+        .tarjeta-cirugia.reprogramada {
+            border-left-color: var(--status-reprogramada);
+            background: var(--status-reprogramada-soft);
+        }
+
+        .tarjeta-cirugia.cancelada {
+            border-left-color: var(--status-cancelada);
+            background: var(--status-cancelada-soft);
+            opacity: .78;
+        }
+
+    .horario-cirugia {
+        padding-right: 8px;
+        border-right: 1px solid var(--color-border);
+    }
+
+        .horario-cirugia strong,
+        .horario-cirugia span {
+            display: block;
+        }
+
+        .horario-cirugia strong {
+            color: var(--color-text-brand-strong);
+            font-size: 20px;
+        }
+
+        .horario-cirugia span {
+            margin-top: 2px;
+            color: var(--color-text-muted);
+            font-size: 9px;
+        }
+
+    .informacion-cirugia {
+        min-width: 0;
+    }
+
+        .informacion-cirugia strong,
+        .informacion-cirugia span,
+        .informacion-cirugia small {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .informacion-cirugia strong {
+            color: var(--color-text-brand-strong);
+            font-size: 13px;
+        }
+
+        .informacion-cirugia span {
+            margin-top: 3px;
+            color: var(--color-text-muted);
+            font-size: 9px;
+        }
+
+        .informacion-cirugia small {
+            margin-top: 2px;
+            color: var(--color-text-brand);
+            font-size: 8px;
+            font-weight: 850;
+            text-transform: uppercase;
+        }
+
+    .sala-cirugia {
+        gap: 4px;
+        color: var(--color-text-muted);
+    }
+
+        .sala-cirugia svg {
+            flex: none;
+            color: var(--color-text-brand);
+        }
+
+        .sala-cirugia strong {
+            font-size: 9px;
+        }
+
+    .duracion-cirugia {
+        gap: 5px;
+        color: var(--color-text-muted);
+    }
+
+        .duracion-cirugia svg {
+            flex: none;
+            color: var(--color-text-brand);
+        }
+
+        .duracion-cirugia span,
+        .duracion-cirugia strong {
+            display: block;
+        }
+
+        .duracion-cirugia span {
+            color: var(--color-text-muted);
+            font-size: 7px;
+            text-transform: uppercase;
+        }
+
+        .duracion-cirugia strong {
+            margin-top: 1px;
+            color: var(--color-text-brand-strong);
+            font-size: 9px;
+        }
+
+    .estado-cirugia {
+        display: grid;
+        min-height: 24px;
+        place-items: center;
+        padding: 3px 6px;
+        border-radius: 13px;
+        color: white;
+        font-size: 10px;
+        font-weight: 900;
+        text-align: center;
+    }
+
+        .estado-cirugia.programada {
+            background: var(--status-programada);
+        }
+
+        .estado-cirugia.preparacion {
+            color: var(--color-gold-dark);
+            background: var(--status-preparacion);
+        }
+
+        .estado-cirugia.en-cirugia {
+            background: var(--status-en-cirugia);
+            animation: estadoActivo 1.8s infinite;
+        }
+
+        .estado-cirugia.finalizada {
+            background: var(--status-finalizada);
+        }
+
+        .estado-cirugia.reprogramada {
+            background: var(--status-reprogramada);
+        }
+
+        .estado-cirugia.cancelada {
+            background: var(--status-cancelada);
+        }
+
+    .sin-cirugias {
+        padding: 40px 20px;
+        color: var(--color-text-muted);
+        text-align: center;
+    }
+
+    .pie-pizarra {
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 7px;
+        padding: 6px 10px;
+        border: 1px solid rgb(255 255 255 / 10%);
+        border-radius: 7px;
+        color: var(--color-border-strong);
+        background: rgb(12 31 16 / 60%);
+        font-size: 8px;
+    }
+
+    .leyenda {
+        flex-wrap: wrap;
+        gap: 9px;
+    }
+
+        .leyenda span {
+            gap: 4px;
+        }
+
+        .leyenda i {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+        }
+
+            .leyenda i.programada {
+                background: var(--status-programada);
+            }
+
+            .leyenda i.preparacion {
+                background: var(--status-preparacion);
+            }
+
+            .leyenda i.en-cirugia {
+                background: var(--status-en-cirugia);
+            }
+
+            .leyenda i.finalizada {
+                background: var(--status-finalizada);
+            }
+
+            .leyenda i.reprogramada {
+                background: var(--status-reprogramada);
+            }
+
+            .leyenda i.cancelada {
+                background: var(--status-cancelada);
+            }
+
+    .pie-pizarra p {
+        margin: 0;
+        text-align: right;
+    }
+
+    @keyframes pulso {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.35;
+        }
+    }
+
+    @keyframes estadoActivo {
+        0%, 100% {
+            box-shadow: 0 0 0 0 rgb(217 71 71 / 32%);
+        }
+
+        50% {
+            box-shadow: 0 0 0 5px rgb(217 71 71 / 0%);
+        }
+    }
+
+    @keyframes giro {
+        to {
+            transform: rotate(360deg);
+        }
+    }

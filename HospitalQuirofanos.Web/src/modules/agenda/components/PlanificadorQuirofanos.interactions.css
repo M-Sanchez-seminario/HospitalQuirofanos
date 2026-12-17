@@ -1,0 +1,355 @@
+    .barra-herramientas { position: relative; }
+    .indicador-carga-agenda {
+        position: absolute;
+        right: 12px;
+        bottom: -30px;
+        z-index: 8;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 10px;
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        color: var(--color-text-brand);
+        background: var(--color-brand-50);
+        box-shadow: var(--shadow-soft);
+        font-size: 11px;
+        pointer-events: none;
+    }
+    .indicador-carga-agenda i {
+        width: 10px;
+        height: 10px;
+        border: 2px solid var(--color-brand-light);
+        border-top-color: var(--color-brand-deep);
+        border-radius: 50%;
+        animation: giro-carga 800ms linear infinite;
+    }
+    .estado-carga-enter-active { transition: opacity 160ms ease 120ms; }
+    .estado-carga-leave-active { transition: opacity 140ms ease; }
+    .estado-carga-enter-from, .estado-carga-leave-to { opacity: 0; }
+    .fecha-animada { display: grid; min-width: 260px; }
+    .fecha-animada strong { display: block; }
+    .fecha-adelante-enter-active, .fecha-atras-enter-active,
+    .fecha-adelante-leave-active, .fecha-atras-leave-active {
+        transition: opacity 130ms ease, transform 130ms ease;
+    }
+    .fecha-adelante-enter-from, .fecha-atras-leave-to { opacity: 0; transform: translateX(8px); }
+    .fecha-adelante-leave-to, .fecha-atras-enter-from { opacity: 0; transform: translateX(-8px); }
+    .navegacion-fecha .flecha-dia {
+        color: var(--color-text-brand);
+        transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+    .flecha-dia span { display: inline-block; transition: transform 160ms ease; }
+    .navegacion-fecha .flecha-dia:hover {
+        background: var(--color-brand-100);
+        border-color: var(--color-brand-primary);
+    }
+    .flecha-dia.anterior:hover span { transform: translateX(-2px); }
+    .flecha-dia.siguiente:hover span { transform: translateX(2px); }
+    .flecha-dia:active { transform: scale(.94); }
+    .tablero .scroll-tablero { transition: opacity 160ms ease; }
+    .tablero.actualizando .scroll-tablero { opacity: .45; }
+    .cambio-dia { animation: entrada-dia 260ms ease-out; --desplazamiento-dia: 12px; }
+    .cambio-dia.atras { --desplazamiento-dia: -12px; }
+    @keyframes entrada-dia {
+        from { opacity: .3; transform: translateX(var(--desplazamiento-dia)); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes giro-carga { to { transform: rotate(360deg); } }
+    @media (max-width: 760px) { .fecha-animada { min-width: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+        .cambio-dia, .indicador-carga-agenda i { animation: none; }
+        .fecha-animada strong, .estado-carga-enter-active, .estado-carga-leave-active,
+        .tablero .scroll-tablero, .navegacion-fecha .flecha-dia, .flecha-dia span {
+            transition: none;
+            transform: none;
+        }
+    }
+    .area-operativa {
+        grid-template-columns: minmax(0, 1fr) 0px;
+        transition: grid-template-columns 300ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .area-operativa.con-detalle {
+        grid-template-columns: minmax(0, 1fr) 290px;
+    }
+    .contenedor-detalle {
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+    .contenedor-detalle .panel-lateral {
+        box-sizing: border-box;
+        width: 290px;
+        min-height: 100%;
+    }
+    .detalle-panel-enter-active,
+    .detalle-panel-leave-active {
+        transition: opacity 260ms ease, transform 300ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .detalle-panel-enter-from,
+    .detalle-panel-leave-to {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+    .detalle-animado {
+        animation: revelar-datos-cirugia 240ms ease-out;
+    }
+    @keyframes revelar-datos-cirugia {
+        from { opacity: .2; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .bloque-cirugia[aria-pressed="true"] {
+        z-index: 2;
+        outline: 2px solid var(--color-brand-deep);
+        outline-offset: 2px;
+        box-shadow: 0 5px 14px rgb(0 77 42 / 16%);
+    }
+    .titulo-panel > button {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+    .titulo-panel > button:active { transform: scale(.9); }
+    .titulo-panel > button:focus-visible {
+        outline: 2px solid var(--color-brand-deep);
+        outline-offset: 2px;
+    }
+    @media (max-width: 1050px) {
+        .area-operativa,
+        .area-operativa.con-detalle {
+            grid-template-columns: minmax(0, 1fr);
+            transition: grid-template-rows 300ms cubic-bezier(.22, 1, .36, 1);
+        }
+        .area-operativa { grid-template-rows: auto 0fr; }
+        .area-operativa.con-detalle { grid-template-rows: auto 1fr; }
+        .contenedor-detalle .panel-lateral { width: 100%; min-height: 0; }
+        .detalle-panel-enter-from,
+        .detalle-panel-leave-to { transform: translateY(16px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .area-operativa,
+        .area-operativa.con-detalle,
+        .detalle-panel-enter-active,
+        .detalle-panel-leave-active,
+        .titulo-panel > button { transition: none; }
+        .detalle-panel-enter-from,
+        .detalle-panel-leave-to { transform: none; }
+        .detalle-animado { animation: none; }
+    }
+
+    @media (min-width: 761px) {
+        .planificador.vista-dia-activa {
+            display: flex;
+            height: 100dvh;
+            min-height: 0;
+            box-sizing: border-box;
+            flex-direction: column;
+            overflow: hidden;
+            padding: clamp(14px, 1.45vw, 22px);
+        }
+
+        .vista-dia-activa .cabecera-principal {
+            flex: none;
+            padding-bottom: 11px;
+        }
+
+        .vista-dia-activa h1 {
+            margin: 3px 0;
+            font-size: clamp(26px, 2vw, 30px);
+        }
+
+        .vista-dia-activa .cabecera-principal p {
+            font-size: 14px;
+        }
+
+        .vista-dia-activa .boton-reporte,
+        .vista-dia-activa .boton-nuevo {
+            min-height: 38px;
+            padding: 8px 14px;
+        }
+
+        .vista-dia-activa .barra-herramientas {
+            flex: none;
+            margin-top: 12px;
+            padding: 8px 12px;
+        }
+
+        .vista-dia-activa .area-operativa {
+            min-height: 0;
+            flex: 1;
+        }
+
+        .vista-dia-activa .tablero,
+        .vista-dia-activa .scroll-tablero,
+        .vista-dia-activa .contenido-tablero {
+            height: 100%;
+            min-height: 0;
+        }
+
+        .vista-dia-activa .contenido-tablero {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vista-dia-activa .cabecera-tiempo {
+            min-height: 0;
+            flex: 0 0 clamp(44px, 6.2vh, 54px);
+        }
+
+        .vista-dia-activa .hora {
+            padding-top: clamp(15px, 2.3vh, 20px);
+        }
+
+        .vista-dia-activa .fila-quirofano {
+            min-height: 0;
+            flex: 1 1 0;
+        }
+
+        .vista-dia-activa .esquina,
+        .vista-dia-activa .nombre-quirofano {
+            padding: 8px 14px;
+        }
+
+        .vista-dia-activa .indicador-sala {
+            height: clamp(30px, 5vh, 38px);
+        }
+
+        .vista-dia-activa .linea-tiempo {
+            height: 100%;
+            min-height: 0;
+        }
+
+        .vista-dia-activa .bloque-cirugia {
+            top: 6px;
+            height: calc(100% - 12px);
+            min-height: 0;
+            padding: 5px 8px;
+        }
+
+        .vista-dia-activa .bloque-cirugia .hora-bloque {
+            margin-bottom: 2px;
+        }
+
+        .vista-dia-activa .bloque-cirugia > span:last-of-type {
+            margin-top: 2px;
+        }
+
+        .vista-dia-activa .contenedor-detalle,
+        .vista-dia-activa .panel-lateral {
+            height: 100%;
+            min-height: 0;
+        }
+
+        .vista-dia-activa .panel-lateral {
+            overflow-y: auto;
+        }
+
+        .vista-dia-activa .leyenda {
+            flex: none;
+            gap: 12px;
+            padding: 7px 12px;
+        }
+    }
+
+@media (max-width: 760px) {
+    .planificador {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-x: clip;
+        padding: 14px;
+    }
+
+    .cabecera-principal > div,
+    .acciones-principales,
+    .barra-herramientas,
+    .navegacion-fecha,
+    .herramientas-derecha,
+    .area-operativa,
+    .tablero,
+    .leyenda,
+    .vista-semanal {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .sobrelinea {
+        display: block;
+        font-size: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    h1 {
+        font-size: clamp(22px, 7.2vw, 27px);
+        overflow-wrap: anywhere;
+    }
+
+    .cabecera-principal p {
+        overflow-wrap: anywhere;
+    }
+
+    .acciones-principales {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .acciones-principales > button {
+        min-width: 0;
+        padding-inline: 9px;
+        font-size: 11px;
+    }
+
+    .barra-herramientas {
+        overflow: hidden;
+    }
+
+    .scroll-tablero {
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        scrollbar-gutter: stable;
+    }
+
+    .contenido-tablero {
+        min-width: 760px;
+    }
+
+    .area-operativa,
+    .area-operativa.con-detalle {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contenedor-detalle .panel-lateral {
+        width: 100%;
+    }
+
+    .leyenda {
+        flex-wrap: wrap;
+    }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+    .barra-herramientas {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .navegacion-fecha,
+    .herramientas-derecha {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .fecha-animada {
+        min-width: 0;
+        margin-left: auto;
+    }
+
+    .herramientas-derecha .buscar {
+        min-width: 0;
+        flex: 1;
+    }
+}

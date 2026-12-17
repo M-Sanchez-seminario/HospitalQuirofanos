@@ -1,0 +1,387 @@
+@media (min-width: 1600px) {
+        .cabecera-bloque strong {
+            font-size: 17px;
+        }
+
+        .cabecera-bloque span,
+        .fila-encabezado {
+            font-size: 11px;
+        }
+
+        .fila-cirugia {
+            min-height: 70px;
+        }
+
+        .celda {
+            font-size: 14px;
+        }
+
+        .celda.paciente strong,
+        .celda.texto-largo strong,
+        .celda.personal strong {
+            font-size: 15px;
+        }
+
+        .celda.sala strong,
+        .celda.edad strong {
+            font-size: 18px;
+        }
+
+        .celda.horario strong {
+            font-size: 22px;
+        }
+
+        .dato-secundario,
+        .estado-cirugia {
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 1250px) {
+        .contenedor-turnos {
+            grid-template-columns: 1fr;
+        }
+
+        .encabezado-lista,
+        .tarjeta-cirugia {
+            grid-template-columns: 80px minmax(200px, 1fr) 120px 110px 100px;
+        }
+    }
+
+    @media (max-width: 760px) {
+        .pagina-pizarra {
+            padding: 10px;
+        }
+
+        .cabecera-pizarra,
+        .cabecera-derecha,
+        .estado-general,
+        .pie-pizarra {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .fecha-hora {
+            text-align: left;
+        }
+
+        .resumen {
+            flex-wrap: wrap;
+        }
+
+        .encabezado-lista {
+            display: none;
+        }
+
+        .tarjeta-cirugia {
+            grid-template-columns: 70px minmax(0, 1fr);
+        }
+
+        .sala-cirugia,
+        .duracion-cirugia,
+        .estado-cirugia {
+            grid-column: 2;
+        }
+
+        .estado-cirugia {
+            width: max-content;
+        }
+
+        .pie-pizarra p {
+            text-align: left;
+        }
+    }
+
+    .pagina-pizarra {
+        background: radial-gradient(circle at 12% 0%, rgb(29 152 70 / 20%), transparent 31%), linear-gradient(145deg, var(--color-brand-deepest) 0%, var(--color-brand-dark) 50%, var(--color-brand-darker) 100%);
+    }
+
+    .cabecera-pizarra {
+        position: relative;
+        overflow: hidden;
+        border-color: rgb(227 164 58 / 28%);
+        border-left: 4px solid var(--color-institutional-red);
+        background: rgb(0 45 25 / 82%);
+        box-shadow: 0 10px 24px rgb(0 0 0 / 19%);
+        backdrop-filter: blur(10px);
+    }
+
+    .cabecera-pizarra::after {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--color-gold), transparent 48%);
+        content: "";
+    }
+
+    .icono-principal {
+        background: linear-gradient(145deg, var(--color-brand-primary), var(--color-brand-deep));
+        box-shadow: 0 6px 16px rgb(29 152 70 / 28%);
+    }
+
+    .sobrelinea {
+        color: var(--color-gold);
+    }
+
+    .boton-pantalla,
+    .boton-actualizar {
+        border-color: rgb(227 164 58 / 42%);
+        background: rgb(0 107 58 / 20%);
+    }
+
+    .boton-pantalla:focus-visible,
+    .boton-actualizar:focus-visible {
+        border-color: var(--color-gold);
+        box-shadow: 0 0 0 3px rgb(227 164 58 / 19%);
+    }
+
+    .boton-pantalla:hover,
+    .boton-actualizar:hover {
+        background: rgb(29 152 70 / 32%);
+    }
+
+    .estado-general {
+        border-color: rgb(255 255 255 / 12%);
+        background: rgb(0 45 25 / 67%);
+    }
+
+    .resumen strong {
+        color: var(--color-gold);
+    }
+
+    .contenedor-programacion {
+        gap: 9px;
+    }
+
+    .panel-programacion {
+        border-color: var(--color-border-strong);
+        border-radius: var(--radius-md);
+        box-shadow: 0 10px 26px rgb(0 0 0 / 17%);
+    }
+
+    .panel-programacion:first-child {
+        border-top: 3px solid var(--color-brand-primary);
+    }
+
+    .panel-programacion:nth-child(2) {
+        border-top: 3px solid var(--color-gold);
+    }
+
+    .fila-encabezado,
+    .encabezado-lista {
+        color: var(--color-text-brand-strong);
+        background: var(--color-brand-wash);
+    }
+
+    .cuerpo-tabla {
+        background: var(--color-surface-soft);
+    }
+
+    .fila-cirugia {
+        box-shadow: inset 5px 0 var(--status-programada);
+        cursor: pointer;
+    }
+    .fila-cirugia:focus-visible { outline: 2px solid var(--color-gold); outline-offset: -2px; }
+
+    .fila-cirugia:nth-child(even) {
+        background: var(--color-surface-soft);
+    }
+
+    .celda.sala strong,
+    .celda.horario strong,
+    .celda.paciente strong,
+    .celda.texto-largo strong,
+    .celda.personal strong,
+    .celda.edad strong {
+        color: var(--color-text-strong);
+    }
+
+    .celda.edad,
+    .celda.edad strong {
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    .celda.edad strong {
+        font-size: clamp(13px, 1vw, 16px);
+        line-height: 1.35;
+    }
+
+    .celda.sala strong {
+        color: var(--color-text-brand);
+    }
+
+    .pie-pizarra {
+        border-color: rgb(227 164 58 / 22%);
+        background: rgb(0 45 25 / 72%);
+    }
+
+    .sin-cirugias {
+        display: grid;
+        min-height: 100%;
+        place-items: center;
+        background: linear-gradient(135deg, var(--color-surface), var(--color-brand-50));
+    }
+
+    .pagina-pizarra {
+        position: relative;
+        isolation: isolate;
+        color: var(--color-text);
+        background:
+            radial-gradient(ellipse at 7% -8%, rgb(255 255 255 / 88%) 0, transparent 38%),
+            radial-gradient(ellipse at 96% 2%, rgb(227 164 58 / 16%) 0, transparent 25%),
+            linear-gradient(140deg, var(--pizarra-background-light) 0%, var(--pizarra-background-middle) 48%, var(--pizarra-background-dark) 100%);
+    }
+
+    .pagina-pizarra::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        opacity: .22;
+        background-image:
+            linear-gradient(rgb(8 116 82 / 12%) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(8 116 82 / 12%) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(145deg, var(--color-black), transparent 55%);
+        content: "";
+        pointer-events: none;
+    }
+
+    .cabecera-pizarra {
+        border-color: rgb(255 255 255 / 28%);
+        border-left-color: var(--color-gold);
+        background: linear-gradient(105deg, var(--pizarra-profundo) 0%, var(--pizarra-esmeralda) 66%, var(--pizarra-accent) 100%);
+        box-shadow: 0 12px 26px rgb(7 84 63 / 22%);
+    }
+
+    .cabecera-pizarra::after {
+        background: linear-gradient(90deg, var(--color-gold), rgb(255 255 255 / 46%) 38%, transparent 72%);
+    }
+
+    .icono-principal {
+        border: 1px solid rgb(255 255 255 / 25%);
+        background: linear-gradient(145deg, var(--pizarra-accent-light), var(--pizarra-accent-dark));
+        box-shadow: 0 7px 18px rgb(0 40 28 / 24%);
+    }
+
+    .boton-pantalla,
+    .boton-actualizar {
+        border-color: rgb(255 255 255 / 35%);
+        background: rgb(255 255 255 / 11%);
+        box-shadow: inset 0 1px rgb(255 255 255 / 13%);
+    }
+
+    .boton-pantalla:hover,
+    .boton-actualizar:hover {
+        border-color: rgb(255 255 255 / 58%);
+        background: rgb(52 184 117 / 30%);
+    }
+
+    .estado-general {
+        border-color: rgb(8 116 82 / 22%);
+        color: var(--color-text-subtle);
+        background: rgb(255 255 255 / 72%);
+        box-shadow: 0 5px 16px rgb(7 84 63 / 8%), inset 0 1px rgb(255 255 255 / 80%);
+        backdrop-filter: blur(10px);
+    }
+
+    .resumen strong {
+        color: var(--pizarra-profundo);
+    }
+
+    .panel-programacion {
+        border-color: rgb(160 197 174 / 82%);
+        box-shadow: 0 12px 27px rgb(7 84 63 / 13%);
+    }
+
+    .panel-programacion:first-child {
+        border-top-color: var(--pizarra-luz);
+    }
+
+    .fila-encabezado,
+    .encabezado-lista {
+        background: linear-gradient(180deg, var(--color-brand-50), var(--color-brand-100));
+    }
+
+    .pie-pizarra {
+        border-color: rgb(255 255 255 / 25%);
+        color: var(--pizarra-text);
+        background: linear-gradient(90deg, var(--pizarra-profundo), var(--pizarra-esmeralda));
+        box-shadow: 0 -5px 17px rgb(7 84 63 / 12%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .contenedor-programacion {
+            transition: none;
+        }
+    }
+
+@media (max-width: 760px) {
+    .pagina-pizarra {
+        width: 100%;
+        min-width: 0;
+        overflow-x: clip;
+        padding: 7px;
+    }
+
+    .cabecera-pizarra,
+    .estado-general,
+    .contenedor-programacion,
+    .panel-programacion,
+    .tabla-turno,
+    .pie-pizarra {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .identidad,
+    .cabecera-derecha,
+    .resumen,
+    .leyenda {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .sobrelinea {
+        overflow-wrap: anywhere;
+    }
+
+    .fila-encabezado,
+    .fila-cirugia {
+        grid-template-columns: 48px 58px minmax(0, 1fr) 80px;
+    }
+
+    .fila-encabezado span:nth-child(n + 4):nth-child(-n + 8),
+    .fila-cirugia .celda.edad,
+    .fila-cirugia .celda.texto-largo,
+    .fila-cirugia .celda.personal {
+        display: none;
+    }
+
+    .fila-encabezado span,
+    .celda {
+        padding-inline: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .celda.horario strong,
+    .celda.paciente strong {
+        font-size: 12px;
+    }
+
+    .estado-cirugia {
+        max-width: 76px;
+        padding-inline: 6px;
+        white-space: normal;
+    }
+
+    .sin-cirugias {
+        padding: 18px;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .pie-pizarra .leyenda {
+        gap: 5px 9px;
+    }
+}

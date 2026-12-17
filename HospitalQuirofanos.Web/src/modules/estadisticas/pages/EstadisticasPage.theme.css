@@ -1,0 +1,386 @@
+.tabla-actividad .estado {
+  padding: 5px 9px;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.pagina-estadisticas {
+  padding: clamp(20px, 2.1vw, 32px);
+}
+
+.cabecera {
+  position: relative;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cabecera::after {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 76px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-institutional-red) 0 30%, var(--color-gold) 30% 100%);
+  content: "";
+}
+
+h1 {
+  color: var(--color-text-strong);
+  font-size: clamp(27px, 2.25vw, 32px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.selector-fecha,
+.boton-hoy,
+.boton-programaciones {
+  min-height: 42px;
+  border-radius: 10px;
+}
+
+.selector-fecha {
+  border-color: var(--color-border-strong);
+}
+
+.boton-hoy:hover {
+  border-color: var(--color-brand-deep);
+  color: var(--color-text-brand);
+  background: var(--color-brand-50);
+}
+
+.boton-programaciones {
+  box-shadow: 0 7px 18px rgb(0 107 58 / 20%);
+}
+
+.boton-programaciones:hover {
+  border-color: var(--color-brand-dark);
+  background: var(--color-brand-dark);
+  box-shadow: 0 9px 22px rgb(0 77 42 / 24%);
+}
+
+.fecha-resumen {
+  width: max-content;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-brand);
+  background: var(--color-brand-wash);
+}
+
+.tarjeta-indicador {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.tarjeta-indicador:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgb(0 77 42 / 13%);
+}
+
+.tarjeta-indicador::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--color-brand-deep);
+  content: "";
+}
+
+.tarjeta-indicador.amarillo::before {
+  background: var(--color-gold);
+}
+
+.tarjeta-indicador.rojo::before {
+  background: var(--color-institutional-red);
+}
+
+.tarjeta-indicador.azul .icono-indicador,
+.tarjeta-indicador.verde .icono-indicador {
+  color: var(--color-text-brand);
+  background: var(--color-brand-100);
+}
+
+.tarjeta-indicador.amarillo .icono-indicador {
+  color: var(--color-gold-dark);
+  background: var(--color-gold-soft);
+}
+
+.tarjeta-indicador.rojo {
+  border-color: var(--color-danger-border);
+  background: var(--color-institutional-red-soft);
+}
+
+.tarjeta-indicador.rojo .icono-indicador {
+  color: var(--color-text-red);
+  background: var(--color-danger-soft);
+}
+
+.panel {
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.titulo-panel > b {
+  border: 2px solid var(--color-border);
+  background: var(--color-brand-deep);
+  box-shadow: 0 5px 13px rgb(0 107 58 / 17%);
+}
+
+.titulo-panel a:hover {
+  color: var(--color-text-brand-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.barra,
+.barra-ocupacion {
+  background: var(--color-border);
+}
+
+.barra-ocupacion > div {
+  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-deep));
+}
+
+.tabla-panel {
+  overflow: hidden;
+}
+
+.contenedor-tabla thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+tbody tr {
+  transition: background-color 140ms ease;
+}
+
+tbody tr:hover {
+  background: var(--color-brand-50);
+}
+
+.mensaje-error {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger-dark);
+  background: var(--color-danger-soft);
+}
+
+@media (max-width: 760px) {
+  .pagina-estadisticas {
+    padding: 16px;
+  }
+
+  .cabecera {
+    gap: 16px;
+  }
+}
+
+.tarjetas-indicadores {
+  gap: 14px;
+  align-items: stretch;
+}
+
+.tarjeta-indicador {
+  min-height: 126px;
+  gap: 15px;
+  padding: 17px 18px;
+  border-color: var(--color-border);
+  background: linear-gradient(145deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
+  box-shadow: 0 8px 22px rgb(0 77 42 / 8%);
+}
+
+.tarjeta-indicador::before {
+  inset: 0 0 auto;
+  width: auto;
+  height: 3px;
+  background: var(--color-brand-primary);
+}
+
+.icono-indicador {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  color: var(--color-text-brand);
+  background: var(--color-brand-wash);
+}
+
+.tarjeta-indicador.amarillo,
+.tarjeta-indicador.rojo {
+  border-color: var(--color-border);
+  background: linear-gradient(145deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
+}
+
+.tarjeta-indicador.amarillo::before {
+  background: var(--color-gold);
+}
+
+.tarjeta-indicador.amarillo .icono-indicador {
+  border-color: var(--color-gold-border);
+  color: var(--color-gold-dark);
+  background: var(--color-gold-soft);
+}
+
+.tarjeta-indicador.rojo::before {
+  background: var(--color-institutional-red);
+}
+
+.tarjeta-indicador.rojo .icono-indicador {
+  border-color: var(--color-danger-border);
+  color: var(--color-text-red);
+  background: var(--color-danger-soft);
+}
+
+.tarjeta-indicador > div:not(.icono-indicador) > span {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.tarjeta-indicador strong {
+  margin: 4px 0;
+  color: var(--color-text-strong);
+  line-height: 1;
+}
+
+.tarjeta-pacientes {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
+  gap: 0;
+  padding: 13px 17px 10px;
+  border-color: var(--color-border);
+  background: linear-gradient(145deg, var(--color-surface) 0%, var(--color-surface-soft) 100%);
+}
+
+.titulo-pacientes {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 7px;
+  color: var(--color-text-brand);
+}
+
+.tarjeta-pacientes .titulo-pacientes span {
+  color: var(--color-text-brand);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .55px;
+  text-transform: uppercase;
+}
+
+.fila-tipo-paciente {
+  padding: 6px 0;
+}
+
+.fila-tipo-paciente + .fila-tipo-paciente {
+  border-top-color: var(--color-border);
+}
+
+.tarjeta-pacientes .nombre-tipo-paciente {
+  color: var(--color-text-subtle);
+  font-size: 11px;
+}
+
+.nombre-tipo-paciente::before {
+  width: 7px;
+  height: 7px;
+  background: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px rgb(33 138 80 / 11%);
+}
+
+.nombre-tipo-paciente.particular::before {
+  background: var(--color-gold);
+  box-shadow: 0 0 0 3px rgb(230 170 47 / 13%);
+}
+
+.tarjeta-pacientes strong {
+  color: var(--color-text-strong);
+  font-size: 21px;
+}
+
+@media (min-width: 761px) {
+  .pagina-estadisticas {
+    padding: clamp(14px, 1.45vw, 22px);
+  }
+
+  .cabecera {
+    padding-bottom: 11px;
+  }
+
+  h1 {
+    margin: 3px 0;
+    font-size: clamp(26px, 2vw, 30px);
+  }
+
+  .cabecera p {
+    font-size: 14px;
+  }
+
+  .selector-fecha,
+  .boton-hoy,
+  .boton-programaciones {
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 760px) {
+  .pagina-estadisticas {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: clip;
+    padding: 14px;
+  }
+
+  .cabecera > div,
+  .acciones-cabecera,
+  .fecha-resumen,
+  .tarjetas-indicadores,
+  .cuadricula-principal,
+  .panel,
+  .tabla-panel {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sobrelinea {
+    display: block;
+    font-size: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: clamp(22px, 7.2vw, 27px);
+    overflow-wrap: anywhere;
+  }
+
+  .cabecera p,
+  .fecha-resumen span {
+    overflow-wrap: anywhere;
+  }
+
+  .acciones-cabecera > *,
+  .boton-hoy,
+  .boton-programaciones {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .fecha-resumen {
+    align-items: flex-start;
+  }
+
+  .tarjeta-indicador {
+    min-height: 116px;
+  }
+
+  .fila-estadistica {
+    grid-template-columns: minmax(88px, 115px) minmax(50px, 1fr) 32px;
+  }
+}

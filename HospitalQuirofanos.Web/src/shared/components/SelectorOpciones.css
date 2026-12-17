@@ -1,0 +1,178 @@
+.selector-opciones {
+  width: 100%;
+  position: relative;
+  z-index: 20;
+}
+
+.selector-opciones.abierto {
+  z-index: 80;
+}
+
+.activador {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 9px;
+  color: var(--color-text-brand-strong);
+  background: linear-gradient(180deg, var(--color-surface), var(--color-brand-50));
+  cursor: pointer;
+  font-size: 13px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.activador:hover,
+.abierto .activador {
+  border-color: rgb(0 107 58 / 48%);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px rgb(29 152 70 / 10%);
+}
+
+.opcion-resumen {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.opcion-resumen span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opcion-resumen i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--color-brand-primary);
+  box-shadow: 0 0 0 3px rgb(29 152 70 / 10%);
+}
+
+.flecha {
+  flex: 0 0 auto;
+  color: var(--color-text-brand);
+  transition: transform 160ms ease;
+}
+
+.abierto .flecha {
+  transform: rotate(180deg);
+}
+
+.lista-opciones {
+  width: 100%;
+  min-width: 190px;
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 100;
+  overflow: hidden;
+  padding: 6px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-elevated);
+  backdrop-filter: blur(12px);
+}
+
+.lista-opciones::before {
+  display: block;
+  width: 42%;
+  height: 2px;
+  margin: -6px 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-gold));
+  content: '';
+}
+
+.lista-opciones button {
+  display: flex;
+  width: 100%;
+  min-height: 35px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-text);
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+  transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.lista-opciones button:hover {
+  color: var(--color-text-brand-strong);
+  background: var(--color-brand-wash);
+  transform: translateX(2px);
+}
+
+.lista-opciones button.seleccionada {
+  color: var(--color-text-brand);
+  background: linear-gradient(90deg, rgb(29 152 70 / 14%), rgb(227 164 58 / 7%));
+  font-weight: 800;
+}
+
+.lista-opciones button > svg {
+  flex: 0 0 auto;
+  color: var(--color-brand-primary);
+}
+
+.opcion-resumen i.neutro {
+  background: var(--color-text-muted);
+  box-shadow: 0 0 0 3px rgb(139 152 145 / 11%);
+}
+
+.opcion-resumen i.programada {
+  background: var(--status-programada);
+  box-shadow: 0 0 0 3px rgb(55 130 197 / 11%);
+}
+
+.opcion-resumen i.preparacion {
+  background: var(--status-preparacion);
+  box-shadow: 0 0 0 3px rgb(214 155 18 / 12%);
+}
+
+.opcion-resumen i.en-cirugia {
+  background: var(--status-en-cirugia);
+  box-shadow: 0 0 0 3px rgb(217 71 71 / 11%);
+}
+
+.opcion-resumen i.finalizada {
+  background: var(--status-finalizada);
+  box-shadow: 0 0 0 3px rgb(50 152 102 / 11%);
+}
+
+.opcion-resumen i.reprogramada {
+  background: var(--status-reprogramada);
+  box-shadow: 0 0 0 3px rgb(221 122 36 / 11%);
+}
+
+.opcion-resumen i.cancelada {
+  background: var(--status-cancelada);
+  box-shadow: 0 0 0 3px rgb(124 135 145 / 11%);
+}
+
+.opcion-resumen i.quirofano {
+  background: var(--color-brand-deep);
+  box-shadow: 0 0 0 3px rgb(0 107 58 / 11%);
+}
+
+.lista-enter-active,
+.lista-leave-active {
+  transition: opacity 140ms ease, transform 140ms ease;
+  transform-origin: top;
+}
+
+.lista-enter-from,
+.lista-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(.98);
+}

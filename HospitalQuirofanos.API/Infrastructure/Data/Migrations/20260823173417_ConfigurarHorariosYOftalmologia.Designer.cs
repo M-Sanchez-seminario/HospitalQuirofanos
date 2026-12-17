@@ -1,0 +1,464 @@
+using System;
+using HospitalQuirofanos.API.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+
+#nullable disable
+
+namespace HospitalQuirofanos.API.Infrastructure.Data.Migrations
+{
+    [DbContext(typeof(HospitalQuirofanosDbContext))]
+    [Migration("20260823173417_ConfigurarHorariosYOftalmologia")]
+    partial class ConfigurarHorariosYOftalmologia
+    {
+
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        {
+#pragma warning disable 612, 618
+            modelBuilder
+                .HasAnnotation("ProductVersion", "10.0.10")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Cirugia", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AnestesiologoId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("anestesiologo_id");
+
+                    b.Property<string>("Circulante")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("circulante");
+
+                    b.Property<long>("CirujanoId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("cirujano_id");
+
+                    b.Property<string>("ContenedorInstrumental")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("contenedor_instrumental");
+
+                    b.Property<string>("Diagnostico")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("diagnostico");
+
+                    b.Property<int?>("EdadPaciente")
+                        .HasColumnType("integer")
+                        .HasColumnName("edad_paciente");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("estado");
+
+                    b.Property<DateOnly>("Fecha")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha");
+
+                    b.Property<DateTime?>("FechaActualizacionUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_actualizacion_utc");
+
+                    b.Property<DateTime>("FechaCreacionUtc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_creacion_utc")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<TimeOnly>("HoraFin")
+                        .HasColumnType("time without time zone")
+                        .HasColumnName("hora_fin");
+
+                    b.Property<TimeOnly>("HoraInicio")
+                        .HasColumnType("time without time zone")
+                        .HasColumnName("hora_inicio");
+
+                    b.Property<string>("Instrumentista")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("instrumentista");
+
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("observaciones");
+
+                    b.Property<long>("PacienteId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("paciente_id");
+
+                    b.Property<string>("Procedimiento")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)")
+                        .HasColumnName("procedimiento");
+
+                    b.Property<int>("QuirofanoId")
+                        .HasColumnType("integer")
+                        .HasColumnName("quirofano_id");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AnestesiologoId");
+
+                    b.HasIndex("CirujanoId");
+
+                    b.HasIndex("PacienteId");
+
+                    b.HasIndex("QuirofanoId");
+
+                    b.HasIndex("Fecha", "Estado")
+                        .HasDatabaseName("ix_cirugias_fecha_estado");
+
+                    b.HasIndex("Fecha", "AnestesiologoId", "HoraInicio")
+                        .HasDatabaseName("ix_cirugias_fecha_anestesiologo");
+
+                    b.HasIndex("Fecha", "CirujanoId", "HoraInicio")
+                        .HasDatabaseName("ix_cirugias_fecha_cirujano");
+
+                    b.HasIndex("Fecha", "QuirofanoId", "HoraInicio")
+                        .HasDatabaseName("ix_cirugias_fecha_quirofano");
+
+                    b.ToTable("cirugias", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_cirugias_horario", "hora_fin > hora_inicio");
+                        });
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Especialidad", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activa")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("activa");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nombre");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique()
+                        .HasDatabaseName("ux_especialidades_nombre");
+
+                    b.ToTable("especialidades", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Activa = true,
+                            Nombre = "Cirugía general"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Activa = true,
+                            Nombre = "Traumatología"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Activa = true,
+                            Nombre = "Urología"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Activa = true,
+                            Nombre = "Ginecología"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Activa = true,
+                            Nombre = "Anestesiología"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Activa = true,
+                            Nombre = "Oftalmología"
+                        });
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Medico", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("activo");
+
+                    b.Property<string>("Apellidos")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("apellidos");
+
+                    b.Property<int>("EspecialidadId")
+                        .HasColumnType("integer")
+                        .HasColumnName("especialidad_id");
+
+                    b.Property<string>("Nombres")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("nombres");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EspecialidadId")
+                        .HasDatabaseName("ix_medicos_especialidad");
+
+                    b.ToTable("medicos", (string)null);
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Paciente", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("activo");
+
+                    b.Property<string>("Apellidos")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("apellidos");
+
+                    b.Property<string>("DocumentoIdentidad")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("documento_identidad");
+
+                    b.Property<DateTime>("FechaCreacionUtc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("fecha_creacion_utc")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<DateOnly?>("FechaNacimiento")
+                        .HasColumnType("date")
+                        .HasColumnName("fecha_nacimiento");
+
+                    b.Property<string>("Nombres")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)")
+                        .HasColumnName("nombres");
+
+                    b.Property<string>("NumeroHistoriaClinica")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("numero_historia_clinica");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentoIdentidad")
+                        .IsUnique()
+                        .HasDatabaseName("ux_pacientes_documento");
+
+                    b.HasIndex("NumeroHistoriaClinica")
+                        .IsUnique()
+                        .HasDatabaseName("ux_pacientes_historia");
+
+                    b.ToTable("pacientes", (string)null);
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Quirofano", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Habilitado")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true)
+                        .HasColumnName("habilitado");
+
+                    b.Property<string>("MotivoInhabilitacion")
+                        .HasMaxLength(250)
+                        .HasColumnType("character varying(250)")
+                        .HasColumnName("motivo_inhabilitacion");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("nombre");
+
+                    b.Property<string>("Sector")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)")
+                        .HasColumnName("sector");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique()
+                        .HasDatabaseName("ux_quirofanos_nombre");
+
+                    b.ToTable("quirofanos", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Habilitado = true,
+                            Nombre = "Quirófano 1",
+                            Sector = "Bloque A"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Habilitado = true,
+                            Nombre = "Quirófano 2",
+                            Sector = "Bloque A"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Habilitado = true,
+                            Nombre = "Quirófano 3",
+                            Sector = "Bloque B"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Habilitado = true,
+                            Nombre = "Quirófano 4",
+                            Sector = "Bloque B"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Habilitado = true,
+                            Nombre = "Quirófano 5",
+                            Sector = "Oftalmología"
+                        });
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Cirugia", b =>
+                {
+                    b.HasOne("HospitalQuirofanos.API.Domain.Entities.Medico", "Anestesiologo")
+                        .WithMany("CirugiasComoAnestesiologo")
+                        .HasForeignKey("AnestesiologoId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("HospitalQuirofanos.API.Domain.Entities.Medico", "Cirujano")
+                        .WithMany("CirugiasComoCirujano")
+                        .HasForeignKey("CirujanoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HospitalQuirofanos.API.Domain.Entities.Paciente", "Paciente")
+                        .WithMany("Cirugias")
+                        .HasForeignKey("PacienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HospitalQuirofanos.API.Domain.Entities.Quirofano", "Quirofano")
+                        .WithMany("Cirugias")
+                        .HasForeignKey("QuirofanoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Anestesiologo");
+
+                    b.Navigation("Cirujano");
+
+                    b.Navigation("Paciente");
+
+                    b.Navigation("Quirofano");
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Medico", b =>
+                {
+                    b.HasOne("HospitalQuirofanos.API.Domain.Entities.Especialidad", "Especialidad")
+                        .WithMany("Medicos")
+                        .HasForeignKey("EspecialidadId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Especialidad");
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Especialidad", b =>
+                {
+                    b.Navigation("Medicos");
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Medico", b =>
+                {
+                    b.Navigation("CirugiasComoAnestesiologo");
+
+                    b.Navigation("CirugiasComoCirujano");
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Paciente", b =>
+                {
+                    b.Navigation("Cirugias");
+                });
+
+            modelBuilder.Entity("HospitalQuirofanos.API.Domain.Entities.Quirofano", b =>
+                {
+                    b.Navigation("Cirugias");
+                });
+#pragma warning restore 612, 618
+        }
+    }
+}

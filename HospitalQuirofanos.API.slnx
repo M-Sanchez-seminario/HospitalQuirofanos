@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="HospitalQuirofanos.API/HospitalQuirofanos.API.csproj" />
+  <Project Path="HospitalQuirofanos.Web/HospitalQuirofanos.Web.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
