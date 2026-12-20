@@ -17,7 +17,6 @@ Centraliza la programación de salas, horarios, procedimientos y personal de apo
 - [Seguridad y permisos](#seguridad-y-permisos)
 - [Rutas principales](#rutas-principales)
 - [Compilación y mantenimiento](#compilación-y-mantenimiento)
-- [Solución de problemas](#solución-de-problemas)
 
 ## Funciones principales
 
@@ -129,11 +128,11 @@ HospitalQuirofanos/
 
 ### Requisitos
 
-- Git.
-- .NET SDK 10.
-- Node.js 24 LTS con npm.
-- PostgreSQL 18. pgAdmin es opcional para administrar la base.
-- PowerShell; se recomienda PowerShell 7.
+- [Git for Windows 2.56.1](https://git-scm.com/install/windows), versión x64.
+- [.NET SDK 10.0.405](https://dotnet.microsoft.com/en-us/download/dotnet/10.0), versión x64 de la rama .NET 10.
+- [Node.js 24.24.0 LTS](https://nodejs.org/en/download/archive/v24.24.0), con npm 11.21.3 incluido en el instalador.
+- [PostgreSQL 18.7](https://www.postgresql.org/support/versioning/), con las herramientas `psql`, `createdb` y `pg_restore` de la rama 18. pgAdmin es opcional para administrar la base.
+- [PowerShell 7.6.6 LTS](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows), versión x64.
 
 Los comandos `git`, `dotnet`, `node` y `npm` deben estar disponibles en la terminal. Para utilizar las herramientas de PostgreSQL por consola, agrega su carpeta `bin` al `PATH`, normalmente `C:\Program Files\PostgreSQL\18\bin`.
 
@@ -205,20 +204,6 @@ El iniciador valida el entorno, prepara las dependencias que falten, inicia la A
 | Comprobación de disponibilidad | <https://localhost:7053/salud> |
 
 La interfaz utiliza la API HTTPS. Conserva abierta la terminal del iniciador mientras trabajas; `Ctrl+C` detiene ambos servicios.
-
-También puedes iniciarlos por separado en dos terminales:
-
-```powershell
-# Terminal 1, desde la raíz del repositorio
-dotnet run --configuration Release --project .\HospitalQuirofanos.API\HospitalQuirofanos.API.csproj --launch-profile https
-```
-
-```powershell
-# Terminal 2, dentro de HospitalQuirofanos.Web
-npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
-```
-
-El iniciador usa la configuración Debug. En esa configuración, el inicializador de desarrollo puede cargar médicos y pacientes de ejemplo si sus tablas están vacías. La configuración Release excluye ese inicializador.
 
 ## Cuentas y respaldo de credenciales
 
@@ -346,17 +331,3 @@ npm run build
 El resultado del frontend queda en `HospitalQuirofanos.Web/dist`. Su configuración de producción utiliza `/api`, por lo que debe servirse junto a la API o mediante un servidor que dirija esa ruta a ella. `iniciar.cmd` utiliza el servidor de desarrollo de Vite.
 
 El respaldo de cuentas incluido es una copia de una fecha concreta. Para conservar la información clínica de una instalación, realiza un respaldo completo adicional de su base PostgreSQL con `pg_dump` o desde pgAdmin.
-
-## Solución de problemas
-
-| Problema | Comprobación |
-| --- | --- |
-| No se encuentra `dotnet`, `node` o `npm` | Revisa la instalación y el `PATH`; después abre una terminal nueva. |
-| Falta `ConnectionStrings:HospitalQuirofanos` | Configura User Secrets desde el proyecto de la API, con el mismo usuario de Windows que lo ejecuta. |
-| No conecta con PostgreSQL | Comprueba servicio, servidor, puerto, nombre de base, usuario y contraseña. |
-| El navegador rechaza HTTPS local | Ejecuta `dotnet dev-certs https --trust` y acepta la confianza del certificado en tu equipo. |
-| Los puertos están ocupados | Comprueba los puertos 5173, 7053 y 5044. Si pertenecen a una ejecución anterior del proyecto, usa `.\iniciar.cmd -Reiniciar`. |
-| Quieres revisar el entorno antes de iniciar | Ejecuta `.\iniciar.cmd -SoloValidar`. |
-| Las claves iniciales no permiten entrar | Comprueba si se restauraron las cuentas del respaldo o si la contraseña ya fue cambiada. |
-| La cuenta está temporalmente bloqueada | Espera quince minutos y verifica las credenciales antes de volver a intentar el acceso. |
-| Aparecen `bin`, `obj` o cachés después de limpiar | Son archivos generados normalmente al ejecutar o compilar el proyecto. |
