@@ -370,5 +370,6 @@ FodyWeavers.xsd
 # Copia generada del paquete de codigo fuente
 /SistemaQuirofanos/
 
-# Respaldos locales con cuentas y hashes de contrasenas
+# Respaldos de cuentas: incluir solo el respaldo solicitado
 /respaldos/usuarios/*.backup
+!/respaldos/usuarios/usuarios-2026-12-15.backup
